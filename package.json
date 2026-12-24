@@ -1,0 +1,53 @@
+{
+  "name": "belderja-web",
+  "version": "1.0.0",
+  "description": "belDERJA | بالدارجة: bookstore website, shop and administration",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "tsx watch server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && npm run build:client && npm run build:ssr && npm run build:server",
+    "build:client": "vite build --outDir dist/client",
+    "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist/ssr",
+    "build:server": "tsx scripts/build-server.ts",
+    "build:demo": "vite build --mode demo --outDir dist/demo && vite build --mode demo --ssr src/entry-server.tsx --outDir dist/demo-ssr && tsx scripts/finish-demo.ts",
+    "start": "node dist/server/index.js",
+    "admin:create": "node dist/server/create-admin.js",
+    "backup": "node dist/server/backup.js",
+    "test:e2e": "tsx tests/e2e/run.ts"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "regexparam": "^3.0.0",
+    "three": "^0.188.0",
+    "wouter": "^3.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  }
+}
